@@ -1,0 +1,173 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.animate-btn {
+  transition: all 0.4s ease;
+  transform: translateY(0);
+}
+
+.animate-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.fade-in-btn {
+  animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-orange {
+  background: linear-gradient(45deg, #ff7a00, #ffb347);
+  border: none;
+  color: white;
+  transition: 0.4s ease;
+}
+
+.custom-orange:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.marquee-container {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  animation: marquee 20s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+
+.icon-box {
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.icon-circle {
+  width: 55px;
+  height: 55px;
+  background-color: rgb(228, 224, 224);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+
+.icon-svg {
+  width: 28px;
+  height: 28px;
+  color: #6c757d;
+  transition: all 0.4s ease;
+}
+
+/* Hover Effect */
+.icon-box:hover .icon-circle {
+  background-color: var(--text-shadow-color, #dc3545);
+}
+
+.icon-box:hover .icon-svg {
+  color: white;
+  transform: scale(1.2) rotate(8deg);
+}
+
+.icon-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* video  */
+video {
+  transition: transform 0.4s ease;
+}
+
+video:hover {
+  transform: scale(1.03);
+}
+
+/* RESPONSIVE HEADING */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem !important;
+  }
+}
+
+/* ROTATING TEXT */
+.rotating-text {
+  animation: rotateCircle 15s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes rotateCircle {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* CENTER DOT */
+.center-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--text-shadow-color);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* theme change button change */
+button,
+input[type="button"],
+input[type="submit"] {
+  background-color: var(--btn-color);
+  transition: all 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+a.btn:hover {
+  filter: brightness(1.1);
+}
