@@ -22,8 +22,8 @@ function Products() {
   // Fetch products
   useEffect(() => {
     axios
-      .get("https://fakestoreapi.com/products")
-      .then((res) => setProducts(res.data))
+      .get("https://dummyjson.com/products")
+      .then((res) => setProducts(res.data.products))
       .catch((err) => console.log(err));
   }, []);
 
@@ -51,6 +51,7 @@ function Products() {
 
 
   const headingRef = useRef(null);
+  console.log(products);
 
   useScrollAnimation(
     headingRef,
@@ -280,14 +281,16 @@ function Products() {
                 }
               >
                 <img
-                  src={item.image}
+                  src={item.thumbnail}
                   className="card-img-top p-3"
                   style={{ height: "200px", objectFit: "contain" }}
                   alt={item.title}
                 />
 
                 <div className="card-body d-flex flex-column">
-                  <h6>{item.title.slice(0, 40)}...</h6>
+                  <h6> {item.title.length > 40
+                    ? item.title.slice(0, 40) + "..."
+                    : item.title}</h6>
                   <p className="fw-bold">${item.price}</p>
 
                   <Link
