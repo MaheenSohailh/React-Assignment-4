@@ -25,7 +25,7 @@ function ProductDetails() {
 
   // Fetch product
   useEffect(() => {
-    axios.get(`https://fakestoreapi.com/products/${id}`)
+    axios.get(`https://dummyjson.com/products/${id}`)
       .then(res => setProduct(res.data))
       .catch(err => console.log(err));
   }, [id]);
@@ -54,7 +54,7 @@ function ProductDetails() {
       <div ref={productRef} className="row align-items-center my-5">
         <div className="col-md-6 text-center">
           <img
-            src={product.image}
+            src={product.thumbnail}
             alt={product.title}
             style={{ maxHeight: "400px", objectFit: "contain" }}
             className="img-fluid"
